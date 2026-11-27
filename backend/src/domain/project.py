@@ -17,7 +17,7 @@ SPEC = {
         {'key': 'reliability_bins', 'label': '可靠性分箱数', 'default': 5, 'min': 3, 'max': 12, 'step': 1},
         {'key': 'relisten_threshold', 'label': '优先返听概率阈值', 'default': 0.65, 'min': 0.05, 'max': 0.95, 'step': 0.01},
     ],
-    'modules': {'datasets': '去噪质控台账', 'runs': '保序校准运行', 'results': '可靠性与返听队列', 'reviews': '交班复核'},
+    'modules': {'datasets': '去噪质控台账', 'runs': '保序校准运行', 'results': '可靠性与返听队列', 'reviews': '交班复核', 'issuance': '留出签发'},
     'limitation': '同一去噪版本及人工判定口径下使用。训练范围外的分数沿用端点概率，稀疏分箱需人工核对。',
     'dataset_name': '针澜唱片转录质控台账·2026 年 11 月',
     'recommendation': '按返听顺序定位唱片盘面和起止秒，对照原转录与去噪版，记录结论供下次校准。',

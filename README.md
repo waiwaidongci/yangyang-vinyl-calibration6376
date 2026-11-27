@@ -24,6 +24,8 @@ API 默认监听 `127.0.0.1:19349`。接口文档在 `/api/docs`，机器可读�
 2. `GET /api/spec` 查看 CSV 列、参数和结果口径。`GET /api/datasets` 查找演示台账，或用 `POST /api/datasets` 提交带 `name`、`csv` 的 JSON。
 3. `POST /api/runs` 提交 `dataset_id`、`label` 和可选的 `settings`。响应包含运行 ID 及最终状态。`GET /api/runs/{id}` 返回业务指标、表格或失败原因。
 4. 负责人调用 `POST /api/runs/{id}/review`，提交 `decision`（`approved` 或 `rejected`）和 `note`。批准后可通过 `GET /api/runs/{id}/export/{table_key}` 下载业务表。表名和字段从运行结果取得。
+5. 计算成功的运行可经 `POST /api/runs/{id}/issuance` 建立签发批次，锁定留出片段、原始分和校准分。`POST .../issuance/tallies` 上报盘面返听总数，`POST .../issuance/records` 补录迟到的逐段结论；与总数或已确认结论矛盾的批次整批退回，重试不重复计入。`GET .../issuance` 查看当前证据与实时判定。
+6. 负责人调用 `POST .../issuance/signoff`：只有每种符合盘面总数和已确认结论的补全都降低 Brier 才签发，否则暂缓。签发后 `GET .../issuance/export` 下载正式导出，其中保留签发时最大的 Brier 差值（校准减原始）。签发口径详见 [BUSINESS.md](BUSINESS.md)。
 
 ## 代码与配置
 
